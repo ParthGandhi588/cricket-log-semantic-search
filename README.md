@@ -14,6 +14,9 @@
      - RAG Chat endpoint (retrieves top-N context -> prompts **Ollama** local LLM -> returns grounded answer).
      - Health & Telemetry logging (structured logs, request latency, retrieval metrics).
 
-3. **Infrastructure & CI/CD**
-   - **Docker & Docker Compose** for MongoDB, Qdrant, and the Django app.
-   - **Jenkins** pipeline for automated linting, testing, and Docker image builds.
+3. **MCP Layer (`mcp_server/`)**
+   - Lightweight Model Context Protocol (`MCPServer`) wrapper over the Django REST API exposing `check_api_health`, `search_cricket_logs`, and `ask_cricket_rag` as AI-callable tools.
+
+4. **Infrastructure & CI/CD**
+   - **Docker / Podman Compose** (`docker-compose.yml` + `backend/Dockerfile`) for MongoDB, Qdrant, and the Django API (`podman compose up -d --build` or `docker compose up -d --build`).
+   - **Jenkins** (`Jenkinsfile`) for automated validation, unit tests, and Docker image builds.
