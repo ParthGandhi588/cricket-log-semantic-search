@@ -1,3 +1,5 @@
+from unittest.mock import Mock, patch
+
 from django.test import SimpleTestCase
 from rest_framework.test import APIClient
 
@@ -51,3 +53,21 @@ class SearchAPITests(SimpleTestCase):
         data = resp.json()
         self.assertGreaterEqual(data["total_requests"], 1)
         self.assertIn("/api/health/", data["endpoints"])
+
+    @patch("search.rag.requests.post")
+    def test_rag_chat_endpoint(self, mock_post):
+        mock_resp = Mock()
+        mock_resp.json.return_value = {"message": {"content": "Player 6 hit a six in over 48."}}
+        mock_resp.raise_for_status.return_value = None
+        mock_post.return_value = mock_resp
+
+        resp = self.client.post(
+            "/api/chat/",
+            {"question": "Who hit a six?", "top_k": 2},
+            format="json",
+        )
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(data["answer"], "Player 6 hit a six in over 48.")
+        self.assertEqual(len(data["sources"]), 2)
+        self.assertIn("llm", data["timings_ms"])
