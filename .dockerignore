@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.env
+.env.*
+mongo_data
+qdrant_data
+*.docx
+cricket_log.txt
+tests
