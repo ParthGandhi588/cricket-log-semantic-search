@@ -7,7 +7,8 @@ WORKDIR /app
 
 # Install CPU-only PyTorch first (~200 MB instead of ~2.5 GB CUDA wheels), then app dependencies
 COPY requirements.txt .
-RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch && \
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple torch && \
     pip install --no-cache-dir -r requirements.txt
 
 # Copy Django application code
